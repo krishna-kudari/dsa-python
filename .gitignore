@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Java
+*.class
+
+# Python
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.venv/
+.venv*/
+venv/
+
+# IDEs / editors
+.idea/
+.vscode/
+*.swp
+*.swo

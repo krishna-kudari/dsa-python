@@ -163,6 +163,13 @@ public class HasPath {
                 }
             }
         }
+
+        print("BFS");
+        bfs();
+
+        print("Detect Cycle:");
+        boolean hasCycle = hasCycle();
+        print("cycle detected:" + hasCycle);
     }
 
     private static void printAllPaths(int node, int dst, ArrayList<Edge>[] graph, boolean[] visited, String path)
@@ -290,6 +297,118 @@ public class HasPath {
             }
         }
         visited[node] = false;
+    }
+
+    private static void bfs() throws IOException {
+        int n = 6;
+        char[][] edges = {
+                { 'A', 'B' },
+                { 'A', 'C' },
+                { 'B', 'D' },
+                { 'C', 'E' },
+                { 'D', 'F' },
+                { 'E', 'F' },
+        };
+
+        HashMap<Character, HashSet<Character>> adj = new HashMap<>();
+        for (char[] e : edges) {
+            adj.computeIfAbsent(e[0], k -> new HashSet<>());
+            adj.computeIfAbsent(e[1], k -> new HashSet<>());
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+
+        boolean[] vis = new boolean[n];
+        ArrayDeque<Character> queue = new ArrayDeque<>();
+
+        queue.add('A');
+        while (!queue.isEmpty()) {
+            Character c = queue.remove();
+            if (vis[c - 'A']) {
+                continue;
+            }
+            vis[c - 'A'] = true;
+            print(c);
+
+            Set<Character> nbrs = adj.get(c);
+            if (nbrs == null) {
+                continue;
+            }
+            for (Character nbr : nbrs) {
+                if (!vis[nbr - 'A']) {
+                    queue.add(nbr);
+                }
+            }
+        }
+    }
+
+    private static boolean hasCycle() throws IOException {
+        int n = 6;
+        char[][] edges = {
+                { 'A', 'B' },
+                { 'A', 'C' },
+                { 'B', 'D' },
+                { 'C', 'E' },
+                { 'D', 'F' },
+                { 'E', 'F' },
+        };
+
+        HashMap<Character, HashSet<Character>> adj = new HashMap<>();
+        for (char[] e : edges) {
+            adj.computeIfAbsent(e[0], k -> new HashSet<>());
+            adj.computeIfAbsent(e[1], k -> new HashSet<>());
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+
+        boolean[] vis = new boolean[n];
+        ArrayDeque<Character> queue = new ArrayDeque<>();
+
+        queue.add('A');
+        while (!queue.isEmpty()) {
+            Character c = queue.remove();
+            if (vis[c - 'A']) {
+                return true;
+            }
+            vis[c - 'A'] = true;
+            print(c);
+
+            Set<Character> nbrs = adj.get(c);
+            if (nbrs == null) {
+                continue;
+            }
+            for (Character nbr : nbrs) {
+                if (!vis[nbr - 'A']) {
+                    queue.add(nbr);
+                }
+            }
+        }
+        return false;
+    }
+
+    private static void primsMST() {
+        int n = 6;
+        int[][] edges = {
+            {0, 1, 10},
+            {0, 3, 40},
+            {1, 2, 10},
+            {2, 3, 10},
+            {3, 4, 4},
+            {4, 5, 3},
+            {4, 6, 8},
+            {5, 6, 3},
+        };
+
+        ArrayList<Edge>[] graph = new ArrayList[n];
+        for (int i = 0; i < graph.length; i++) {
+            graph[i] = new ArrayList<>();
+        }
+        for (int[] e : edges) {
+            graph[e[0]].add(new Edge(e[0], e[1], e[2]));
+            graph[e[1]].add(new Edge(e[1], e[0], e[2]));
+        }
+
+        
     }
 
     static int MOD = 1_000_000_007;
